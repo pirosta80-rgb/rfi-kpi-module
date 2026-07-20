@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <title>@yield('title', 'RFI KPI System')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100">
     <!-- Navbar -->
     <nav class="bg-white shadow-md p-4 fixed top-0 left-0 right-0 z-50">
@@ -39,59 +41,61 @@
                 <nav class="space-y-1">
                     <!-- Dashboard -->
                     <a href="{{ route('dashboard') }}"
-                       class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                         <span>📊</span>
                         <span>Dashboard</span>
                     </a>
 
                     <!-- Menu berdasarkan role -->
-                    @if(Auth::user()->role == 'admin')
+                    @if (Auth::user()->role == 'admin')
                         <!-- Admin Menu -->
-                        <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                        <div class="px-4 py-2 text-xs font-semibold text-gray-400 uppercase">Master Data</div>
+
+                        <a href="{{ route('admin.users.index') }}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('admin.users.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                             <span>👥</span>
                             <span>Manage Users</span>
                         </a>
-                        <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                        <a href="{{ route('admin.projects.index') }}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('admin.projects.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                             <span>📁</span>
                             <span>Projects</span>
                         </a>
-                        <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                        <a href="{{ route('admin.sequences.index') }}"
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('admin.sequences.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                             <span>⚙️</span>
-                            <span>Inspection Sequences</span>
+                            <span>SLA / Inspection Sequences</span>
                         </a>
                     @endif
 
-                    @if(Auth::user()->role == 'produksi')
+                    @if (Auth::user()->role == 'produksi')
                         <!-- Produksi Menu -->
                         <a href="{{ route('produksi.rfi.index') }}"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('produksi.rfi.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('produksi.rfi.*') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                             <span>📋</span>
                             <span>Daftar RFI Saya</span>
                         </a>
                         <a href="{{ route('produksi.rfi.create') }}"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('produksi.rfi.create') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition {{ request()->routeIs('produksi.rfi.create') ? 'bg-blue-50 text-blue-600' : 'text-gray-700' }}">
                             <span>➕</span>
                             <span>Buat RFI Baru</span>
                         </a>
                     @endif
 
-                    @if(Auth::user()->role == 'qc')
+                    @if (Auth::user()->role == 'qc')
                         <!-- QC Menu -->
                         <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
                             <span>📥</span>
                             <span>Antrian RFI</span>
                         </a>
                         <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
                             <span>🔄</span>
                             <span>RFI In Progress</span>
                         </a>
                         <a href="#"
-                           class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition text-gray-700">
                             <span>✅</span>
                             <span>Riwayat Inspeksi</span>
                         </a>
@@ -120,4 +124,5 @@
         console.log('RFI KPI System ready!');
     </script>
 </body>
+
 </html>
